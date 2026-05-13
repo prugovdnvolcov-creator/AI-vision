@@ -1,0 +1,90 @@
+# Конфигурация системы обработки изображений
+# Версия: 1.0
+
+# Настройки подключения к Google Таблицам
+google_sheets:
+  enabled: true
+  credentials_path: "config/google_credentials.json"
+  spreadsheet_id: ""  # ID вашей Google таблицы
+  worksheet_name: "Products"
+  check_interval_seconds: 30
+
+# Настройки обработки изображений
+image_processing:
+  target_width: 1920
+  target_height: 1080
+  quality_improvement:
+    sharpness: 1.5
+    contrast: 1.1
+    saturation: 1.0
+    brightness: 1.0
+    denoise_strength: 0.3
+  
+# Виртуальные рамки для разных типов кадров (в процентах от размера изображения)
+virtual_frames:
+  type_1:  # Товар на тарелке
+    margin_top: 15
+    margin_bottom: 15
+    margin_left: 15
+    margin_right: 15
+    scale_mode: "fit"  # fit, fill, stretch
+    
+  type_2:  # Товар в упаковке
+    margin_top: 10
+    margin_bottom: 10
+    margin_left: 10
+    margin_right: 10
+    scale_mode: "fit"
+    
+  type_3:  # Товар в сервировке
+    margin_top: 5
+    margin_bottom: 5
+    margin_left: 5
+    margin_right: 5
+    scale_mode: "macro"  # Макросъемка, без строгих рамок
+
+# Настройки фона
+background:
+  replacement_enabled: true
+  similarity_threshold: 0.85  # Порог схожести с эталоном (0-1)
+  reference_backgrounds:
+    type_1: "config/backgrounds/type1_reference.png"
+    type_2: "config/backgrounds/type2_reference.png"
+    type_3: "config/backgrounds/type3_reference.png"
+  
+# Настройки ИИ-агентов
+ai_agents:
+  monitor:
+    enabled: true
+    polling_interval: 30
+    
+  processor:
+    enabled: true
+    batch_size: 5
+    max_retries: 2
+    
+  quality_checker:
+    enabled: true
+    min_quality_score: 0.8
+    auto_approve_threshold: 0.95
+
+# Настройки вывода
+output:
+  format: "jpeg"
+  quality: 95
+  directory: "output/processed"
+  naming_pattern: "{product_name}_{type_index}{suffix}"
+  
+# Логирование
+logging:
+  level: "INFO"
+  file: "logs/app.log"
+  save_manual_changes: true
+  save_for_training: true
+
+# Веб-интерфейс
+web_interface:
+  host: "0.0.0.0"
+  port: 5000
+  preview_width: 640
+  preview_height: 480
